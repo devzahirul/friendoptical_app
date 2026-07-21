@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# Friends Optical 👓
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A LensKart-style eyewear commerce app for India — 3D virtual try-on, AI face analysis, home eye
+tests, Blu lenses, prescription management, Gold membership, and COD-friendly ordering.
 
-## Get started
+**Phase 0 (current):** full production UI in React Native (Expo SDK 57 + TypeScript + expo-router)
+running on mock data. The complete product & technical specification lives in
+[`docs/SPEC.md`](docs/SPEC.md).
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npm run ios        # iOS simulator
+npm run android    # Android emulator
+npm run web        # browser
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Or `npx expo start` and scan the QR with Expo Go.
 
-### Other setup steps
+## Demo script
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Home → **AI Face Analysis** (scan) → shop recommended → product page → **Try-On Studio** →
+add to cart → apply coupon `WELCOME200` → checkout with **COD** → track the order →
+join **Gold** (watch BOGO auto-apply in cart) → book a **home eye test** (fee waived for Gold) →
+add a family **prescription**. Login OTP accepts any 4 digits.
 
-## Learn more
+## Project layout
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/app/           expo-router routes (5 tabs + 15 stack screens)
+src/components/    design system + parametric SVG art (frames & faces)
+src/data/          mock catalog (22 SKUs), coupons, FAQs, seed orders
+src/store/         zustand stores (cart, user, orders, Rx, bookings, try-on)
+src/theme/         design tokens
+src/utils/         pricing engine (BOGO/coupons/delivery/COD), formatters
+docs/SPEC.md       product + engineering specification (source of truth)
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## What's mocked vs. planned
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Everything renders through interfaces the production build will keep: parametric SVG product art
+swaps to CDN photography (P1), the try-on "studio preview" swaps to live camera AR (P2), and the
+in-memory stores swap to API-backed state (P1). See `docs/SPEC.md` §2 for the phase plan and
+§10 for the AR architecture decision record.
